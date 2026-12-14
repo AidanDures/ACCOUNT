@@ -1,0 +1,8 @@
+import subprocess, sys
+
+with open("output.txt", "w") as f:
+    try:
+        subprocess.run([sys.executable, "-u", "run_my_csv.py"],
+                       stdout=f, stderr=subprocess.STDOUT, timeout=3600)
+    except subprocess.TimeoutExpired:
+        f.write("\nStopped: ran longer than 1 hour\n")
