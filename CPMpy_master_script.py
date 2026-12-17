@@ -1,6 +1,6 @@
 # Master script to run experiments on ACCOUNT, ARNOLD, and COUNT-CP with problems from CPMpy library
 # Inputs below to toggle which learners to use, which problems to run on, training sizes to use, where to save results, etc.
-# Also line 59 change input to 
+
 
 
 # INPUTS:
@@ -56,7 +56,7 @@ def make_harness_copy(name, module):
                  src, flags=re.M)
     src = src.replace('file.split("\\\\")[-1]', "os.path.basename(file)")   # same on Windows, works elsewhere
     src = "import os\n" + src
-    path = f""   # path of script for that learner 
+    path = f"_learner_run_{name}"   # path of script for that learner 
     with open(path, "w", encoding="utf-8") as f:
         f.write(src)
     return path
