@@ -1,4 +1,9 @@
-# Inputs at the bottom of the file
+# Script to run ACCOUNT on a CSV file. This was run on confidential hospital data on a remote desktop with columns.
+listed as the dimensions and attribtutes at the bottom of the file.
+# Inputs at the bottom of the file include the CSV file, dimensions, attributes toggle of whether to consider S1 shape 
+constraints, and scale types of attributes and dimensions.
+# To run without consideration of scale types, set all numerical columns to "interval".
+# To run without consideration of functional dependencies, comment out "skip_attr_pair" and "skip_dim_attr_pair" functions.
 
 import time
 
@@ -1562,7 +1567,7 @@ def my_fit(train_instances=None, training_size=None, csv_file=(), csv_dims=(), c
     return learned
 
 
-
+# INPUTS:
 
 # Optional definition of scale types. If not defnined, default is nominal dimensions, ratio (interval) attributes 
 DIM_SCALE_TYPES = {"AppointmentID":"nominal","StaffID":"nominal","Week":"ordinal","Day":"ordinal","Time":"interval"
@@ -1579,6 +1584,6 @@ VALUE_PAIR_MIN_EXPECTED = 10        # and at least this many were expected (so a
 ATTR_SCALE_TYPES = {"DurationHours":"interval","ClinicName":"nominal","StaffBand":"ordinal","MinBand":"ordinal","WeeklyHours":"interval","BoothRequirement":"nominal","ClinicType":"nominal"
 }
 
-# INPUT csv file and specify dimensions, attributes, index
+# Input CSV file and specify dimensions, attributes, index
 
 my_fit(train_instances=None, training_size=None, csv_file=r"", csv_dims=["AppointmentID","StaffID","Week","Day","Time","ClinicName"], csv_attrs=["DurationHours","StaffBand","MinBand","WeeklyHours","BoothRequirement","ClinicType"], csv_key="AppointmentID", csv_schedule=None)
