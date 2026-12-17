@@ -1,14 +1,10 @@
-"""
-Master script to run experiments on ACCOUNT, ARNOLD, and COUNT-CP with problems from CPMpy library
-"""
-import csv
-import os
-import re
-import subprocess
-import sys
-import time
+# Master script to run experiments on ACCOUNT, ARNOLD, and COUNT-CP with problems from CPMpy library
+# Inputs below to toggle which learners to use, which problems to run on, training sizes to use, where to save results, etc.
 
-# ============================== SETTINGS ===================================================
+
+
+# INPUTS:
+
 LEARNERS = {                     # name used in file names -> module with my_fit / my_ground
     "arnold": "arnold_learner",
     "countcp":"countcp_learner"
@@ -20,7 +16,7 @@ TIMEOUT_SECONDS = 60 * 60        # per run (one learner, one problem, one traini
 HARNESS = "cp2022_experiments.py"
 RESULTS = "results.csv"
 LOG_DIR = "logs"
-# ===========================================================================================
+
 
 PTYPE = {"graph": 1, "sudoku": 6, "queens": 20, "magic": 21, "nurses": 22}
 SCORE_COLUMNS = ["learning_time", "testing_time", "precision", "recall", "ground_precision",
@@ -29,6 +25,13 @@ SCORE_COLUMNS = ["learning_time", "testing_time", "precision", "recall", "ground
 FIELDS = ["learner", "problem", "training_size", "status", "wall_time_s", "instance_row",
           "instance"] + SCORE_COLUMNS
 
+
+import csv
+import os
+import re
+import subprocess
+import sys
+import time
 
 def make_harness_copy(name, module):
     with open(HARNESS, encoding="utf-8") as f:
