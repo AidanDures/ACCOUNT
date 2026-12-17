@@ -2,10 +2,10 @@
 
 Extending tensor-based constraint acquisition frameworks of ARNOLD and COUNT-CP. Paper to follow.
 
-ARNOLD: https://github.com/mohitKULeuven/arnold
+ARNOLD: https://github.com/mohitKULeuven/arnold ; 
 https://doi.org/10.24963/ijcai.2019/158
 
-COUNT-CP: https://github.com/ML-KULeuven/COUNT-CP
+COUNT-CP: https://github.com/ML-KULeuven/COUNT-CP ; 
 https://doi.org/10.4230/LIPIcs.CP.2022.29
 
 Benchmark tests: https://doi.org/10.5281/zenodo.5155465
