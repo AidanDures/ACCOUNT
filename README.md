@@ -4,8 +4,10 @@ Extending tensor-based constraint acquisition frameworks of ARNOLD and COUNT-CP.
 
 ARNOLD: https://github.com/mohitKULeuven/arnold
 https://doi.org/10.24963/ijcai.2019/158
+
 COUNT-CP: https://github.com/ML-KULeuven/COUNT-CP
 https://doi.org/10.4230/LIPIcs.CP.2022.29
+
 Benchmark tests: https://doi.org/10.5281/zenodo.5155465
 
 CPMpy benchmark tests (and COUNT-CP ablation test) were run on Intel Core Ultra 7 165U CPU with 12 cores, up to 1.70GHz and 32GB RAM.
