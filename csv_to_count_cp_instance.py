@@ -1,5 +1,5 @@
 # Convert a long-format table (CSV or DataFrame) into COUNT-CP `Instance` objects, so that
-my_learner_partitions.py, arnold_learner.py and COUNT-CP's own learner can all read it.
+# each learner can read it.
 
 
 import math
