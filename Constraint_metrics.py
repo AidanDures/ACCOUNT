@@ -1,19 +1,6 @@
-"""
-Constraint-level precision and recall, by entailment (instead of sampling solutions).
+# Script to calculate and return precision and recall of constraint programs produced by the learners in CPMpy tests
 
-For one instance, with learned model L and target model T:
-  precision = share of learned constraints c with  T |= c   (T and not c has no solution)
-  recall    = share of target constraints t with   L |= t   (L and not t has no solution)
 
-So a learned constraint is correct if every true solution satisfies it (true-but-redundant
-constraints count as correct), and a target constraint is recovered if the learned model forces it.
-
-Two levels are reported:
-  ground : every ground constraint counts once
-  rule   : each top-level entry of model.constraints counts once, and is correct only if
-           all of its ground constraints are. A learner that adds one list per learned rule
-           (m += [groundings of rule]) therefore gets rule-level scores per learned rule.
-"""
 from cpmpy import SolverLookup
 from cpmpy.transformations.normalize import toplevel_list
 
