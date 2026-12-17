@@ -24,6 +24,3 @@ These were run on confidential data; synthetic example data to follow.
 
 ACCOUNT_ablation_learner and countcp_arnold_on_csv called to run these programs on csv. csv_to_arnold_instance and csv_to_count_cp instance convert the input to a format suitable to be run on the original scripts. Again this requires installation of scripts from their repositories (linked above)
 
-
-
-# Paper link and more details to follow. 
