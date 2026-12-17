@@ -1,9 +1,8 @@
-"""
-csv_to_arnold.py: learn constraints from a CSV with ARNOLD, giving ARNOLD typed tensors.
+# Learn constraints from a CSV with ARNOLD, giving ARNOLD typed tensors.
+# Inputs include the dimensions, attributes, the dimensions attached to each attribute (ARNOLD does not automatically
+# discover functional dependencies), a "scale" parameter so that non-integer inputs are compatible
 
-"""
-
-# ============================== SETTINGS ===================================================
+# INPUT:
 CSV_FILE = r""
 DIMS = ["AppointmentID", "StaffID","Week","Day","Time","ClinicName"]             # columns indexing the decision variable
 VALUE_COL = "Val"               # decision value of each combination; None = every row
