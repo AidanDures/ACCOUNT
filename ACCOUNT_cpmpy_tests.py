@@ -1,3 +1,27 @@
+# Script to run ACCOUNT on CPMpy tests. Inputs at the top include boolean VALUE_PAIRS so that searching for constraints 
+# of the shape S1 may be toggled on/off, scale types of attributes for the CPMpy problems (e.g. "minurses" for nurse 
+# rostering)
+
+#INPUTS:
+
+# Optional definition of scale types. If not defnined, default is nominal dimensions, ratio attributes (change?)
+DIM_SCALE_TYPES = {}
+# Invalid (label, value) combinations: cells with a given label in a grid or partition
+# dimension (e.g. ward = A) that never take a given value (e.g. shift = 2), although given how
+# often that value occurs overall it would be expected there at least VALUE_PAIR_MIN_EXPECTED
+# times. Grounded as X[cell] != value for every cell with that label.
+VALUE_PAIRS = False
+VALUE_PAIR_DIMS = None              # dimensions to check; None = all grid columns and partitions
+VALUE_PAIR_CUT_OFF = 0.01           # flag if observed / expected count is at most this
+VALUE_PAIR_MIN_EXPECTED = 10        # ... and at least this many were expected (so absence means something)
+
+# Scale types for each of the problems in CPMpy library:
+ATTR_SCALE_TYPES = {"minNurses": "interval", "maxNurses": "interval",
+                    "size": "nominal", "board_dim0": "nominal", "board_dim1": "nominal",
+                    "array_dim0": "nominal", "array_dim1": "nominal",
+                    "square_dim0": "nominal", "square_dim1": "nominal",
+                    "list_dim0": "nominal"}
+
 import time
 
 start=time.perf_counter()
@@ -13,27 +37,6 @@ import math
 import matplotlib.pyplot as plt
 
 from collections import Counter
-
-
-#INPUTS:
-
-# Optional definition of scale types. If not defnined, default is nominal dimensions, ratio attributes (change?)
-DIM_SCALE_TYPES = {}
-# Invalid (label, value) combinations: cells with a given label in a grid or partition
-# dimension (e.g. ward = A) that never take a given value (e.g. shift = 2), although given how
-# often that value occurs overall it would be expected there at least VALUE_PAIR_MIN_EXPECTED
-# times. Grounded as X[cell] != value for every cell with that label.
-VALUE_PAIRS = True
-VALUE_PAIR_DIMS = None              # dimensions to check; None = all grid columns and partitions
-VALUE_PAIR_CUT_OFF = 0.01           # flag if observed / expected count is at most this
-VALUE_PAIR_MIN_EXPECTED = 10        # ... and at least this many were expected (so absence means something)
-
-# Scale types for each of the problems in CPMpy library:
-ATTR_SCALE_TYPES = {"minNurses": "interval", "maxNurses": "interval",
-                    "size": "nominal", "board_dim0": "nominal", "board_dim1": "nominal",
-                    "array_dim0": "nominal", "array_dim1": "nominal",
-                    "square_dim0": "nominal", "square_dim1": "nominal",
-                    "list_dim0": "nominal"}
 
 def partition_memberships(inst, name):
     """
